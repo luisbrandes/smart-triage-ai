@@ -1,4 +1,18 @@
-# Smart Triage
+# SmartTriageIA
+
+**Protótipo acadêmico | Desenvolvimento full-stack, IoT e inteligência artificial**
+
+Projeto apresentado na META da UFCIMG (antigo CEFET-MG). Demonstração experimental, sem autorização para uso clínico real.
+
+## Tecnologias
+
+| Camada | Tecnologias |
+| --- | --- |
+| Web | Next.js, React, TypeScript |
+| Dados | PostgreSQL, Prisma |
+| Integração | API HTTP, ESP32 |
+| IA experimental | Groq, Zod |
+| Desenvolvimento | Docker Compose, pnpm, Vitest |
 
 Smart Triage é uma aplicação web experimental de apoio à coleta inicial em pronto atendimento, UPA ou hospital. Organiza identificação, consentimento, anamnese e sinais vitais; gera uma recomendação preliminar explicável; e entrega a triagem à revisão da enfermagem.
 
@@ -10,9 +24,9 @@ O paciente se identifica, informa plano de saúde, aceita o termo vigente, respo
 
 A recomendação não é diagnóstico, prescrição, protocolo clínico validado nem decisão autônoma. A classificação final pertence ao profissional autorizado e permanece separada da recomendação do sistema.
 
-## Stack planejada e status
+## Estado da demonstração e execução
 
-Os Marcos 1 a 10 estão concluídos para demonstração controlada. Sessões assinadas separam paciente e enfermagem; ações profissionais usam ator autenticado; senha é emitida na transação de conclusão; recoleta idêntica gera nova análise por sessão; auditoria é append-only no PostgreSQL. Não existe identidade corporativa, hardware físico, prontuário ou autorização para uso clínico.
+Os Marcos 1 a 10 estão concluídos para demonstração controlada. Sessões assinadas separam paciente e enfermagem; ações profissionais usam ator autenticado; senha é emitida na transação de conclusão; recoleta idêntica gera nova análise por sessão; auditoria é append-only no PostgreSQL. A integração de coleta física e a sugestão experimental de IA foram acrescentadas nas evoluções descritas abaixo. Não há identidade corporativa, integração com prontuário, validação clínica ou autorização para uso assistencial.
 
 ### Execução local
 
@@ -61,7 +75,7 @@ O roteiro de homologação do hardware está em `docs/ESP32_FINAL_TEST_CHECKLIST
 
 ## Fronteira de hardware
 
-Sinais vitais vinculados à triagem são obtidos por um `HardwareGateway` comum. Na V0, ele terá conceitualmente um adaptador de entrada manual e outro de dispositivo simulado, ambos produzindo medições normalizadas com origem explícita. Fora da prova de conceito HTTP de recepção técnica, não existe comunicação de coleta vinculada à triagem, firmware, pareamento ou integração real; timeout, falha e fallback manual são apenas contratos documentados.
+A coleta evoluiu de entradas manuais e simuladas para integração HTTP com sessões técnicas e aceitação explícita de leituras. O firmware externo e a homologação física devem ser verificados separadamente, conforme o checklist de teste. A existência do contrato não implica validação clínica.
 
 ## Documentação
 
@@ -74,7 +88,7 @@ Sinais vitais vinculados à triagem são obtidos por um `HardwareGateway` comum.
 - Execução futura: `docs/IMPLEMENTATION_PLAN.md`, `docs/GLOSSARY.md` e `docs/decisions/`.
 - Experimento controlado com 10 pacientes fictícios e 50 triagens: `docs/SIMULATION_EXPERIMENT.md`.
 
-## Próximos marcos
+## Evolução e validação
 
 Os próximos marcos tratam auditoria/segurança/robustez, dados demonstrativos e validação integral. A ordem e os gates estão em `docs/IMPLEMENTATION_PLAN.md`.
 
